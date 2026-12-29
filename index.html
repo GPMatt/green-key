@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Green pocket manual</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+:root{--kraft:#c9a87a;--paper:#f6f1e7;--lime:#92c83e;--ink:#1b1d18;--night:#1c2b2a;--soft:#5c584d;--line:#cfc5b1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#2b2a26;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #1f6fd6;outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+*{font-variant-numeric:lining-nums!important}
+#app{height:100%;max-width:480px;margin:auto;display:flex;flex-direction:column}
+#tabs{display:flex;gap:4px;padding:6px 8px 0 34px;flex:none}
+#tabs button{flex:1;height:40px;border:0;border-radius:9px 9px 0 0;background:#8d774f;color:#fff;font-size:14px;font-weight:600;padding:0 2px;white-space:nowrap}
+#tabs button[aria-current=true]{background:var(--lime);color:var(--ink)}
+#book{position:relative;flex:1;overflow:hidden;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--paper)}
+.page{position:absolute;inset:0;visibility:hidden;background:var(--paper);font-size:clamp(14px,min(4.35cqw,2.5cqh),19px);line-height:1.4;padding:1.5em 1.2em 1.5em 58px;display:flex;flex-direction:column;gap:.85em;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.page.on{visibility:visible}
+.page h1,.page h2{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.page h1{font-size:2.85em}.page h2{font-size:2.15em}
+.page h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-size:1.3em;line-height:1.15}
+.kraft{background:var(--kraft)}.lime{background:var(--lime)}.night{background:var(--night);color:#f3f1e6}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.8em}
+.small{font-size:max(13px,.82em);color:var(--soft)}.kraft .small,.lime .small{color:var(--ink)}.night .small{color:#c3d0c8}
+.ph{display:inline-block;border:1.5px dashed currentColor;border-radius:5px;padding:.15em .5em;font-size:max(13px,.82em);font-weight:600;background:#fff8c9;color:#4b4000;line-height:1.3}
+.btn{min-height:46px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;padding:.4em 1em}
+.night .btn{background:var(--lime);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.seg{display:flex;border:2px solid var(--ink);border-radius:9px;overflow:hidden;flex:none}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;font-weight:700;padding:.2em .4em;line-height:1.1}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+svg{display:block}
+/* holes belong to the pages, wires sit on top of everything */
+.page::before,#flap::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:14px;background:radial-gradient(circle at 7px 19px,#2b2a26 5.5px,transparent 6px) 0 0/14px 38px repeat-y;pointer-events:none}
+#flap::before{display:none}
+#wire{position:absolute;inset:0 auto 0 0;width:36px;z-index:8;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='38'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M-3 24C6 9 22 9 28 18M-3 29C6 14 22 14 28 21' stroke='%23000' stroke-opacity='.25' stroke-width='4' transform='translate(0 2)'/%3E%3Cpath d='M-3 24C6 9 22 9 28 18M-3 29C6 14 22 14 28 21' stroke='%2333352f' stroke-width='3.4'/%3E%3Cpath d='M0 19C8 10 20 10 26 16' stroke='%23b9bdb2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") repeat-y}
+#cast,#flap,.sh{position:absolute;inset:0;pointer-events:none;display:none}
+#cast{z-index:2}.sh{z-index:4;background:rgba(0,0,0,.1)}#flap{z-index:5}
+.turning #cast,.turning #flap,.turning .sh{display:block}
+/* 1 */
+.logo{background:#fff;border:1.5px solid var(--ink);padding:.7em .9em;align-self:flex-start}.logo img{display:block;width:10.5em;height:auto}
+#key{flex:1;min-height:0;margin:0 -1.2em 0 0}#key svg{width:100%;height:100%}
+/* 2 */
+#vid{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;width:100%;aspect-ratio:16/10;background:#33493a;color:#fff;flex:none}
+#vid svg{width:100%;height:100%}
+#vid span{position:absolute;inset:auto 0 0;padding:.5em;background:rgba(20,25,20,.8);font-weight:600}
+.nums{display:flex;gap:1.4em}.nums b{display:block;font:700 2.3em/1 "Zilla Slab",Rockwell,serif}
+/* 3 */
+#faucet{flex:1;min-height:6em;max-height:15em}#faucet svg{width:100%;height:100%}
+.tally{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:.5em;font-weight:600}.tally b{font:700 2em/1 "Zilla Slab",Rockwell,serif}
+#leakTxt{min-height:5.6em}
+/* 4 */
+#trips{display:flex;flex-direction:column;gap:.7em;flex:1;justify-content:center}
+#trips button{position:relative;flex:1;max-height:6.2em;min-height:58px;border:0;border-radius:8px;background:#fff;text-align:left;padding:.4em 1em .4em 1.1em;display:flex;align-items:center;justify-content:space-between;gap:.6em;-webkit-mask:radial-gradient(circle at 74% 0,transparent 8px,#000 8.5px) top/100% 51% no-repeat,radial-gradient(circle at 74% 100%,transparent 8px,#000 8.5px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 74% 0,transparent 8px,#000 8.5px) top/100% 51% no-repeat,radial-gradient(circle at 74% 100%,transparent 8px,#000 8.5px) bottom/100% 51% no-repeat}
+#trips button::after{content:"";position:absolute;left:74%;top:12px;bottom:12px;border-left:2px dashed #b9b29f}
+#trips strong{font:700 1.45em/1 "Zilla Slab",Rockwell,serif;display:block}#trips em{font-style:normal;font-weight:700;width:22%;text-align:center}
+#trips [aria-pressed=true]{background:#dfe9c8}#trips [aria-pressed=true] strong{text-decoration:line-through;text-decoration-thickness:2px}
+/* 5 */
+#stmt{background:#fff;padding:.5em .9em;box-shadow:0 2px 0 #d9cfba,0 5px 14px rgba(0,0,0,.12);list-style:none}
+#stmt li{display:flex;justify-content:space-between;align-items:center;gap:.5em;padding:.38em 0;border-bottom:1px solid var(--line)}#stmt li:last-child{border:0}
+#stmt b{font-size:.92em}#stmt b.flat{background:var(--ink);color:#fff;padding:0 .5em;border-radius:4px}#stmt .in b{background:var(--lime);padding:0 .5em;border-radius:4px}
+.big{display:flex;align-items:center;gap:.6em;font-weight:600;line-height:1.2}.big b{font:700 3.4em/.9 "Zilla Slab",Rockwell,serif}
+/* 6 */
+.who{background:var(--paper);border-radius:12px;padding:.8em 1em}.who.g{background:var(--lime)}
+.who h3{font-size:1.6em;margin-bottom:.15em}.who ul{list-style:none}.who li{padding:.24em 0;border-top:1px solid rgba(27,29,24,.2);line-height:1.3}
+/* 7 */
+#house{flex:1;min-height:6em;max-height:16em;margin:0 -1.2em 0 -58px}#house svg{width:100%;height:100%}
+#callTxt{min-height:7em}.clock{font:700 2.6em/1 "Zilla Slab",Rockwell,serif;color:var(--lime)}
+/* 9 */
+#late{list-style:none;border-top:2px solid var(--ink)}#late li{border-bottom:1px solid var(--line)}
+#late button{width:100%;min-height:46px;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:.5em;text-align:left;padding:.3em 0;font-weight:700;line-height:1.2}
+#late button span{flex:none;font-size:max(13px,.8em);border-radius:4px;padding:.1em .55em;background:var(--lime)}#late button .q{background:var(--ink);color:#fff}
+#late p{padding:0 0 .7em}
+/* 10 */
+#day{font:700 3.6em/1 "Zilla Slab",Rockwell,serif}
+#plan{min-height:11em;background:#fff;border-radius:10px;padding:1em;display:flex;flex-direction:column;gap:.45em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:linear-gradient(var(--ink),var(--ink)) center/100% 6px no-repeat;margin:0;touch-action:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:#fff;border:6px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--ink)}
+.ends{position:relative;height:1.5em;font-weight:600;font-size:max(13px,.85em)}
+.ends span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* 11 */
+#you{display:flex;flex-direction:column}
+#you label{display:flex;gap:.7em;align-items:center;min-height:46px;padding:.35em 0;border-bottom:1px solid var(--line);line-height:1.25;cursor:pointer}
+#you input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2.5px solid var(--ink);border-radius:5px;background:#fff}
+#you input:checked{background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 5L20 6' fill='none' stroke='%231b1d18' stroke-width='4'/%3E%3C/svg%3E") center/18px no-repeat}
+#fit{background:var(--ink);color:#fff;border-radius:10px;padding:.8em 1em;font-weight:600}
+/* 12 */
+#sign{position:relative;background:#fff;border:5px solid var(--ink);border-radius:8px;padding:1em .8em;text-align:center;margin-bottom:2.2em}
+#sign::before,#sign::after{content:"";position:absolute;top:100%;width:9px;height:2.6em;background:var(--ink);left:22%}#sign::after{left:auto;right:22%}
+#sign img{width:9em;margin:auto;display:block}#sign h3{font-size:1.65em;margin-top:.35em;overflow-wrap:anywhere;text-wrap:balance}
+#city{width:100%;min-height:48px;font-size:max(16px,1em);border:2px solid var(--ink);border-radius:8px;background:#fff;padding:0 .8em;user-select:text;-webkit-user-select:text}
+.contact{display:grid;gap:.4em;justify-items:start}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:translateY(10px);opacity:0}}}
+</style></head><body>
+<div id="app">
+<nav id="tabs" aria-label="Jump to a section"></nav>
+<main id="book">
+
+<section class="page kraft" aria-label="Cover">
+ <div class="logo"><img src="logo.png" alt="Green Property Management"></div>
+ <h1>You run the properties. We run the business.</h1>
+ <div id="key"><svg viewBox="0 0 356 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <g transform="rotate(-14 160 110)">
+   <path d="M18 112 84 52l66 60v62H18z" fill="#7f6233" opacity=".45" transform="translate(7 9)"/><path d="M140 118h180v26H140z" fill="#7f6233" opacity=".45" transform="translate(7 9)"/>
+   <path d="M136 116h190v26h-14v22h-16v-14h-14v24h-18v-32H136z" fill="#75a82b"/><path d="M136 116h190v9H136z" fill="#b4e067"/>
+   <path d="M18 112 84 52l66 60v62H18z" fill="#92c83e"/><path d="M18 112 84 52l66 60v9L84 61 18 121z" fill="#b9e36e"/><path d="M118 83l32 29v62h-32z" fill="#75a82b"/>
+   <circle cx="84" cy="112" r="17" fill="#c9a87a"/><path d="M67 112a17 17 0 0 1 34 0 17 14 0 0 0-34 0" fill="#7f6233"/>
+  </g></svg></div>
+ <p><strong>Operating manual for franchise owners.</strong><br>Swipe left to open.</p>
+ <p class="small">Draft for discussion. Not an offer to sell a franchise.</p>
+</section>
+
+<section class="page" aria-label="Why Marty started Green">
+ <h2>Why Marty started Green</h2>
+ <button id="vid" aria-label="Play Marty's video"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#dce7c4" d="M0 0h320v200H0z"/><circle cx="262" cy="46" r="22" fill="#fff6cf"/><path fill="#a9c67a" d="M0 128q80-34 170-8t150-14v94H0z"/><path fill="#fff" d="M86 92h118v76H86z"/><path fill="#d9d2c0" d="M172 92h32v76h-32z"/><path fill="#33493a" d="M74 96l71-52 71 52z"/><path fill="#75a82b" d="M132 124h26v44h-26z"/><path fill="#8fb4bd" d="M98 108h22v22H98zM170 108h22v22h-22z"/><path fill="#6d9a35" d="M0 166h320v34H0z"/><circle cx="160" cy="98" r="33" fill="#1b1d18"/><path fill="#fff" d="M150 80l30 18-30 18z"/></svg><span id="vidTxt">Placeholder: Marty's 30-second video</span></button>
+ <p>In 2008 Marty was tired of managers who took a large cut, then band-aided repairs so they could charge for a second trip.</p>
+ <p><strong>So Green made two rules:</strong> three free trips per unit every month, and one flat fee that keeps us on the owner's side.</p>
+ <div class="nums"><p><b>2008</b>founded in Grand Rapids</p><p><b>1,000+</b>doors managed today</p></div>
+</section>
+
+<section class="page" aria-label="The band-aid problem">
+ <h2>The <span style="white-space:nowrap">band-aid</span> problem</h2>
+ <div class="seg" id="leakSeg"><button aria-pressed="true">Band-aid way</button><button aria-pressed="false">Green way</button></div>
+ <div id="faucet"><svg viewBox="0 0 300 170" aria-hidden="true"><path fill="#d7e3df" d="M0 0h300v170H0z"/><path fill="#c2d2cd" d="M0 0h300v4H0zM0 56h300v3H0zM98 0h3v170h-3zM198 0h3v170h-3z"/><path fill="#fff" d="M30 132h240l-16 38H46z"/><path fill="#d4dbd8" d="M30 132h240v7H30z"/><path fill="none" stroke="#7d8a88" stroke-width="22" d="M96 132V62q0-26 28-26h30q30 0 30 34v8"/><path fill="none" stroke="#c9d3d1" stroke-width="6" d="M92 132V62q0-32 32-32h30q32 0 34 34"/><path fill="#7d8a88" d="M74 120h44v13H74zM100 14h36v10h-36zM114 20h9v12h-9z"/><g id="patch"><rect x="136" y="26" width="50" height="22" rx="10" fill="#e5b98d" transform="rotate(12 160 36)"/><rect x="152" y="29" width="17" height="15" fill="#d09c69" transform="rotate(12 160 36)"/></g><g id="drip" fill="#3a8fc0"><path d="M184 88q10 14 0 20-10-6 0-20zM184 114q8 11 0 16-8-5 0-16z"/></g></svg></div>
+ <div id="leakTxt" aria-live="polite"></div>
+ <button class="btn" id="leakBtn"></button>
+ <div class="tally"><span>Trips the owner paid for</span><b id="leakN">0</b></div>
+ <p class="small">An example, using a repair under an hour.</p>
+</section>
+
+<section class="page lime" aria-label="Three trips free">
+ <h2>Three trips free</h2>
+ <p>Every unit gets three free maintenance trips a month. Tap one to use it.</p>
+ <div id="trips"></div>
+ <p id="tripTxt" aria-live="polite" style="font-weight:600;min-height:2.8em"></p>
+ <p class="small">Covers trips under an hour. Extra time and materials are billed.</p>
+</section>
+
+<section class="page" aria-label="One flat fee">
+ <h2>One flat fee</h2>
+ <div class="seg" id="feeSeg"><button aria-pressed="true">Fee by fee</button><button aria-pressed="false">Green</button></div>
+ <div class="big" id="feeBig" aria-live="polite"></div>
+ <ul id="stmt"></ul>
+ <p id="feeTxt"></p>
+ <p class="small">Sample statement. What other managers charge for varies.</p>
+</section>
+
+<section class="page kraft" aria-label="Who does what">
+ <h2>Who does what?</h2>
+ <p>If it happens in person, it's yours. If it happens at a desk, it's ours.</p>
+ <div class="who"><h3>You</h3><ul><li>Maintenance and your technicians</li><li>Showings, applications and leases</li><li>Winning and keeping owners</li><li>Signing and mailing notices</li><li>Court and evictions</li></ul></div>
+ <div class="who g"><h3>Green</h3><ul><li>Accounting and owner payments</li><li>Answering tenant calls</li><li>Lead replies and pre-screening</li><li>Preparing files, like the 7-day notice</li><li>Matching receipts to owners</li><li>Marketing and brand</li><li>IT support</li></ul></div>
+</section>
+
+<section class="page night" aria-label="A 2 AM call">
+ <h2>The 2 AM call</h2>
+ <div id="house"><svg viewBox="0 0 390 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#1c2b2a" d="M0 0h390v210H0z"/><circle cx="318" cy="44" r="21" fill="#f2edcf"/><circle cx="309" cy="39" r="19" fill="#1c2b2a"/><g fill="#dfe7d5"><circle cx="70" cy="30" r="1.6"/><circle cx="130" cy="16" r="1.3"/><circle cx="238" cy="26" r="1.6"/><circle cx="360" cy="90" r="1.4"/><circle cx="30" cy="80" r="1.4"/></g><path fill="#2a3f3b" d="M0 150q90-34 200-10t190-14v84H0z"/><path fill="#47625a" d="M118 102h130v86H118z"/><path fill="#38504a" d="M212 102h36v86h-36z"/><path fill="#0f1a19" d="M104 106l79-58 79 58z"/><path id="w1" d="M134 118h30v28h-30z"/><path id="w2" d="M202 118h30v28h-30z"/><path fill="#22332f" d="M172 144h24v44h-24z"/><path fill="#14201e" d="M0 186h390v24H0z"/><g id="van"><path fill="#92c83e" d="M276 146h62l20 20v22h-82z"/><path fill="#1c2b2a" d="M334 151h5l13 15h-18z"/><circle cx="294" cy="189" r="9" fill="#0a100f"/><circle cx="341" cy="189" r="9" fill="#0a100f"/><path fill="#f7e9a0" opacity=".5" d="M276 170l-40 18h40z"/></g></svg></div>
+ <div id="callTxt" aria-live="polite"></div>
+ <button class="btn" id="callBtn"></button>
+ <p class="small">Times are an example. Give one tech the on-call phone so night calls reach someone who can fix them.</p>
+</section>
+
+<section class="page" aria-label="When rent is late">
+ <h2>When rent is late</h2>
+ <p>Green builds the case and you carry it out. Tap a step.</p>
+ <ol id="late"></ol>
+ <p style="margin-top:auto"><strong>Nothing bound for a court goes out</strong> until a person approves it.</p>
+</section>
+
+<section class="page lime" aria-label="Your first 90 days">
+ <h2>Your first 90 days</h2>
+ <div class="fill"><div id="day" aria-live="polite"></div>
+ <div id="plan"></div>
+ <div><input type="range" id="days" min="-30" max="120" value="-30" aria-label="Day"><div class="ends"><span style="left:calc(18px + (100% - 36px)*.2)">Opening day</span><span style="left:calc(18px + (100% - 36px)*.8)">Day 90</span></div></div></div>
+ <p>Drag the dot to move through your launch.</p>
+ <p><span class="ph">To confirm: length of Grand Rapids training</span></p>
+</section>
+
+<section class="page" aria-label="Is this you?">
+ <h2>Is this you?</h2>
+ <p>Check the ones that sound like you.</p>
+ <div id="you"></div>
+ <p id="fit" aria-live="polite" style="margin-top:auto"></p>
+</section>
+
+<section class="page kraft" aria-label="Claim your city">
+ <h2>Claim your city</h2>
+ <div id="sign"><img src="logo.png" alt=""><h3 id="signTxt"></h3></div>
+ <label for="city"><strong>Your city</strong></label>
+ <input id="city" maxlength="28" autocomplete="off" placeholder="Type it to see your sign">
+ <p>Like how it looks? Talk to Marty.</p>
+ <div class="contact"><span class="ph">Placeholder: Marty's phone</span><span class="ph">Placeholder: Marty's email</span></div>
+ <p class="small" style="margin-top:auto">Typing a city doesn't reserve it or send anything. Fees, terms and territory are in the franchise disclosure documents. Draft for discussion, not an offer to sell a franchise.</p>
+</section>
+
+<div id="cast"></div><div class="sh"></div><div class="sh"></div><div id="flap"></div>
+<div id="wire"></div>
+
+</main></div>
+<script>
+{
+const $=i=>document.getElementById(i),book=$('book'),pages=[...document.querySelectorAll('.page')],N=pages.length;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={p:0,city:'',chk:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('green-manual')||'{}'),{p:0})}catch(e){}
+const save=()=>{try{localStorage.setItem('green-manual',JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pop=e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')};
+
+/* ---------- the book ---------- */
+const TABS=[['Why',1],['Offer',3],['The work',5],['Start',8]];
+$('tabs').innerHTML=TABS.map(t=>`<button data-p="${t[1]}">${t[0]}</button>`).join('');
+let busy=false;
+function show(){
+  pages.forEach((e,i)=>{e.classList.toggle('on',i===S.p);e.inert=i!==S.p;e.style.clipPath='';e.style.zIndex=''});
+  book.classList.remove('turning');
+  let t=-1;TABS.forEach((x,i)=>{if(S.p>=x[1])t=i});
+  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-current',i===t));
+  try{history.replaceState(null,'','#page-'+(S.p+1))}catch(e){}
+}
+// Keep the part of a polygon on one side of the fold line (sg 1 = the lifted side)
+function cut(poly,side,sg){const o=[];poly.forEach((a,i)=>{const b=poly[(i+1)%poly.length],da=side(a)*sg,db=side(b)*sg;if(da>=0)o.push(a);if(da*db<0){const t=da/(da-db);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}});return o}
+const css=p=>p.length>2?'polygon('+p.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join()+')':'polygon(0 0,0 0,0 0)';
+// t: 0 = page flat, 1 = page fully turned; tilt leans the fold
+function fold(top,t,tilt){
+  const W=book.clientWidth,H=book.clientHeight,a=tilt*(1-t),x=W*(1-t),nx=Math.cos(a),ny=-Math.sin(a);
+  const side=q=>(q[0]-x)*nx+(q[1]-H/2)*ny,rect=[[0,0],[W,0],[W,H],[0,H]];
+  top.style.clipPath=css(cut(rect,side,-1));
+  const f=css(cut(rect,side,1).map(q=>{const s=side(q);return[q[0]-2*s*nx,q[1]-2*s*ny]}));
+  const deg=90-a*180/Math.PI,L=W*Math.abs(nx)+H*Math.abs(ny),c=L/2+(x-W/2)*nx,k=o=>(c+o).toFixed(1)+'px';
+  const fl=$('flap');fl.style.clipPath=f;
+  fl.style.background=`linear-gradient(${deg}deg,#ece4d3 ${k(-W*.6)},#f4eee1 ${k(-70)},#fffdf6 ${k(-38)},#d8cdb6 ${k(-12)},#b9ac91 ${k(0)})`;
+  document.querySelectorAll('.sh').forEach((e,i)=>{e.style.clipPath=f;e.style.transform=`translate(${-5-6*i}px,2px)`});
+  $('cast').style.background=`linear-gradient(${deg}deg,rgba(0,0,0,.38) ${k(0)},rgba(0,0,0,.12) ${k(22)},transparent ${k(60)})`;
+}
+// dir 1 lifts the current page; dir -1 lays the page before it back down
+function lift(to){
+  const fwd=to>S.p,top=pages[fwd?S.p:to],un=pages[fwd?to:S.p];
+  top.classList.add('on');un.classList.add('on');top.style.zIndex=3;un.style.zIndex=1;
+  book.classList.add('turning');return{to,fwd,top,t:fwd?0:1,tilt:.12};
+}
+function settle(g,done){
+  const from=g.t,end=done===g.fwd?1:0,ms=still?0:Math.max(160,520*Math.abs(end-from)),t0=performance.now();busy=true;
+  const step=now=>{const q=ms?Math.min(1,Math.max(0,now-t0)/ms):1,e=1-(1-q)**3;fold(g.top,from+(end-from)*e,g.tilt);
+    if(q<1)requestAnimationFrame(step);else{busy=false;if(done)S.p=g.to;show()}};
+  requestAnimationFrame(step);
+}
+function go(to){if(busy||drag||to<0||to>=N||to===S.p)return;const g=lift(to);fold(g.top,g.t,g.tilt);settle(g,true)}
+let drag=null,down=null,moved=false;
+book.addEventListener('pointerdown',e=>{moved=false;if(busy||down||e.button||e.target.closest('input[type=range],#city'))return;down={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp}});
+addEventListener('pointermove',e=>{
+  if(!down||e.pointerId!==down.id)return;
+  const dx=e.clientX-down.x,dy=e.clientY-down.y;
+  if(!drag){
+    if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.2)return;
+    const to=S.p+(dx<0?1:-1);moved=true;if(to<0||to>=N){down=null;return}
+    drag=lift(to);try{book.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  const m=Math.min(1,Math.max(0,(drag.fwd?-dx:dx)/(book.clientWidth*.9)));
+  drag.t=drag.fwd?m:1-m;drag.m=m;drag.tilt=Math.max(-.3,Math.min(.3,.12-dy/900));fold(drag.top,drag.t,drag.tilt);
+});
+const up=e=>{if(!down||e.pointerId!==down.id)return;const g=drag,quick=e.timeStamp-down.t<320;down=null;drag=null;
+  if(g)settle(g,e.type==='pointerup'&&(g.m>.33||(quick&&g.m>.06)))};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+book.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.p)};
+addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)&&e.target.type!=='checkbox')return;if(e.key==='ArrowRight')go(S.p+1);if(e.key==='ArrowLeft')go(S.p-1)});
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=[...$(id).children];k.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(k.indexOf(b))};
+
+/* ---------- 2 ---------- */
+$('vid').onclick=()=>{$('vidTxt').textContent="Marty's video will play here once it's recorded.";pop($('vidTxt'))};
+
+/* ---------- 3: title, text, paid trips, dripping, patched, button ---------- */
+const LEAK=[[
+ ['A faucet drips','A tenant reports it. The manager sends a tech.',0,1,0,'Send the tech'],
+ ['Patched, not fixed','The drip stops for now. The owner is billed for the trip.',1,0,1,'Wait a few weeks'],
+ ['It drips again','Same faucet, same cause. Another trip is needed.',1,1,1,'Send the tech again'],
+ ['Paid for twice','The manager earns more when a repair fails. That is the problem.',2,0,1,'Start over']],[
+ ['A faucet drips','A tenant reports it. You send your tech.',0,1,0,'Send the tech'],
+ ['Fixed at the cause','The first trip is free, so a return visit earns Green nothing. You fix it right the first time.',0,0,0,'Start over']]];
+let lw=0,ls=0;
+const leak=()=>{const r=LEAK[lw][ls];$('leakTxt').innerHTML=`<h3>${r[0]}</h3><p>${r[1]}</p>`;$('leakN').textContent=r[2];$('drip').style.display=r[3]?'':'none';$('patch').style.display=r[4]?'':'none';$('leakBtn').textContent=r[5]};
+seg('leakSeg',i=>{lw=i;ls=0;leak()});$('leakBtn').onclick=()=>{ls=(ls+1)%LEAK[lw].length;leak();pop($('leakTxt'))};leak();
+
+/* ---------- 4 ---------- */
+const TR=[['Trip one','A dripping faucet'],['Trip two','A stuck door'],['Trip three','A dead outlet']];
+$('trips').innerHTML=TR.map(t=>`<button aria-pressed="false"><span><strong>${t[0]}</strong>${t[1]}</span><em>Free</em></button>`).join('');
+const trip=()=>{const b=[...$('trips').children],n=b.filter(x=>x.getAttribute('aria-pressed')==='true').length;b.forEach(x=>x.lastChild.textContent=x.getAttribute('aria-pressed')==='true'?'Used':'Free');
+ $('tripTxt').textContent=['The owner has paid $0 for trips.','One used. The owner has still paid $0 for trips.','Two used. Still $0 for trips.','All three used, still $0 for trips. Next month the owner gets three more.'][n]};
+$('trips').onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');trip()}};trip();
+
+/* ---------- 5 ---------- */
+const FEE=['Management','Leasing','Admin','Repair trip one','Repair trip two','Repair trip three','Materials'];
+const fee=g=>{
+ $('stmt').innerHTML=FEE.map((f,i)=>{const inc=g&&i>0&&i<6;return`<li class="${inc?'in':''}"><span>${f}</span>${g&&!i?'<b class="flat">Flat fee</b>':`<b>${inc?'Included':'Charged'}</b>`}</li>`}).join('');
+ $('feeBig').innerHTML=g?'<b>1</b><span>flat fee,<br>plus materials</span>':'<b>7</b><span>separate charges<br>on one statement</span>';
+ $('feeTxt').innerHTML=g?'Labor over an hour and contracted work are billed on top.':'Every line is another reason to bill the owner. <strong>Tap Green to compare.</strong>'};
+seg('feeSeg',i=>{fee(i);pop($('stmt'))});fee(0);
+
+/* ---------- 7: clock, title, text, window 1, window 2, van, button ---------- */
+const CALL=[['2:04 AM','A pipe lets go','The tenant wakes up to water on the floor and calls.',1,0,0,'Who picks up?'],['2:05 AM','Cunningham answers','Our answering service takes the unit, the problem and a callback number.',1,0,0,'Then what?'],['2:09 AM','Your on-call tech gets it','Already written up, so they know what to bring.',1,1,1,'And after the repair?'],['Next day','Green handles the money','Your tech records the work, time and parts. Owner billing happens in Grand Rapids.',0,0,0,'Start over']];
+let ci=0;
+const call=()=>{const c=CALL[ci];$('callTxt').innerHTML=`<p class="clock">${c[0]}</p><h3>${c[1]}</h3><p>${c[2]}</p>`;$('w1').setAttribute('fill',c[3]?'#ffe08a':'#22332f');$('w2').setAttribute('fill',c[4]?'#ffe08a':'#22332f');$('van').style.display=c[5]?'':'none';$('callBtn').textContent=c[6]};
+$('callBtn').onclick=()=>{ci=(ci+1)%CALL.length;call();pop($('callTxt'))};call();
+
+/* ---------- 9 ---------- */
+const LT=[['Spot it','Green','Green tracks who owes what, month over month.'],['Check for a reason','Green','Payment plans and holds are checked before anything goes out.'],['Prepare the papers','Green','Green drafts the files, like the 7-day notice and court documents. A person approves them.'],['Sign and mail','You','Print, sign and mail the papers Green prepared.'],['Court and eviction','You','Attend the hearing on Zoom and see the eviction through.']];
+let lo=0;
+const late=()=>$('late').innerHTML=LT.map((l,i)=>`<li><button aria-expanded="${i===lo}">${l[0]}<span class="${l[1]==='Green'?'':'q'}">${l[1]}</span></button>${i===lo?`<p>${l[2]}</p>`:''}</li>`).join('');
+$('late').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('late').children].indexOf(b.parentNode);lo=lo===i?-1:i;late();$('late').children[i].firstChild.focus({preventScroll:true})};late();
+
+/* ---------- 10 ---------- */
+const PL=[['Train in Grand Rapids','You, the owner, on site alongside the Green team.'],['Green builds your location','Accounts, phones, email and website, ready before you open.'],['Sign your first owners','With Green\'s materials behind you and a coaching call every week.'],['Your first rent cycle','Green runs it with you. The weekly calls continue.'],['Coaching goes monthly','Plus help whenever you need it.']];
+const day=()=>{const d=+$('days').value,i=d<-14?0:d<0?1:d<30?2:d<=90?3:4;$('day').textContent=d<0?'Before you open':d===0?'Opening day':'Day '+d;$('day').style.fontSize=d<=0?'2.3em':'';$('day').style.minHeight=d<=0?'1.57em':'';$('plan').innerHTML=`<h3>${PL[i][0]}</h3><p>${PL[i][1]}</p>`};
+$('days').oninput=day;day();
+
+/* ---------- 11 ---------- */
+const YOU=['I would rather be at a property than behind a desk.','I am comfortable asking an owner for their business.','I can lead a small crew.','I want a system that already runs, not a blank page.','I plan to be in my city for years.','I hold, or will get, a broker license.'];
+const you=()=>{$('you').innerHTML=YOU.map((y,i)=>`<label for="y${i}"><input type="checkbox" id="y${i}" ${S.chk.includes(i)?'checked':''}>${y}</label>`).join('');fit()};
+const fit=()=>{const n=S.chk.length;$('fit').textContent=n===0?'Six boxes. How many are you?':n<4?n+' of 6. Worth a conversation about the rest.':n<6?n+' of 6. This sounds a lot like you.':'6 of 6. Turn the page and claim your city.'};
+$('you').onchange=()=>{S.chk=YOU.map((_,i)=>i).filter(i=>$('y'+i).checked);fit();save()};
+
+/* ---------- 12 ---------- */
+const city=()=>{$('signTxt').innerHTML='Green Property Management of '+esc(S.city.trim()||'Your City')};
+$('city').oninput=()=>{S.city=$('city').value;city();save()};
+
+const start=d=>{if(d&&d.S)S={...S,...d.S};const h=/^#page-(\d+)$/.exec(location.hash);if(h&&!(d&&d.S))S.p=Math.min(N,Math.max(1,+h[1]))-1;$('city').value=S.city;you();city();show()};
+addEventListener('hashchange',()=>{const h=/^#page-(\d+)$/.exec(location.hash);if(h)go(+h[1]-1)});
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script></body></html>
